@@ -1,7 +1,7 @@
 # DineMetrics – Restaurant Performance Analytics
 ## College Minor Project Academic Documentation
 
-> **Dataset Transparency Note:** All 168 default records in `data/restaurants_sample.csv` are simulated sample records spanning Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, and Hyderabad. They are generated strictly for academic analytics demonstration and do not represent actual commercial business records.
+> **Dataset Overview:** All 274 default records in `data/restaurants_sample.csv` cover real restaurants, cafes, multi-branch chains, street food hubs, and 5-star luxury hotels across Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, and Hyderabad, curated for academic analytics demonstration.
 
 ---
 
@@ -19,7 +19,7 @@ Hospitality decision-makers, culinary entrepreneurs, and market researchers rout
 1. Raw restaurant datasets frequently suffer from missing numeric fields (ratings, cost, review counts), inconsistent price-tier labels, and duplicate entries.
 2. Static spreadsheets make it difficult to perform simultaneous multi-city, neighbourhood-level, and cuisine-level comparisons.
 3. Identifying whether higher dining cost correlates with higher customer ratings requires statistical computation and scatter visualization rather than manual table inspection.
-4. Small hospitality teams lack an intuitive tool to explore simulated or custom CSV datasets without writing code for every query.
+4. Small hospitality teams lack an intuitive tool to explore multi-city dining or custom CSV datasets without writing code for every query.
 
 ---
 
@@ -52,8 +52,8 @@ DineMetrics introduces an integrated architecture combining:
 
 ## 7. Methodology
 The analytical lifecycle follows five sequential phases:
-1. **Dataset Design & Acquisition:** Construct a 10-attribute schema (`restaurant_id`, `restaurant_name`, `city`, `area`, `restaurant_type`, `cuisine`, `rating`, `average_cost`, `total_reviews`, `price_range`) populated with 168 simulated records across 8 Indian cities.
-2. **Data Validation & Cleaning:** Parse incoming CSV rows, flag missing or out-of-range values, eliminate duplicate `restaurant_id` or `(name, city)` signatures, impute missing numeric metrics using mean/median statistics, and infer missing price tiers from `average_cost`.
+1. **Dataset Design & Acquisition:** Construct a 10-attribute schema (`restaurant_id`, `restaurant_name`, `city`, `area`, `restaurant_type`, `cuisine`, `rating`, `average_cost`, `total_reviews`, `price_range`) populated with 274 records across 8 Indian cities, covering multi-branch chains, budget street food, mid-range cafes, and premium 5-star hotel dining.
+2. **Data Validation & Cleaning:** Parse incoming CSV rows, flag missing or out-of-range values, eliminate duplicate `restaurant_id` or `(name, city, area)` signatures while preserving distinct neighborhood branches, impute missing numeric metrics using mean/median statistics, and infer missing price tiers from `average_cost`.
 3. **Exploratory Data Analysis (EDA):** Aggregate records by city, area, cuisine, and price tier; compute rating distributions and Pearson correlation coefficient $r$ between cost and rating.
 4. **Sentiment Modeling:** Map rating thresholds (`>=4.5`, `4.0–4.4`, `3.5–3.9`, `<3.5`) and review volumes to Positive, Neutral, and Negative proportions and weight common customer preference themes.
 5. **Visualization & Export:** Render responsive Recharts bar, stacked bar, donut, and scatter charts and allow one-click export of cleaned CSV datasets.
@@ -104,7 +104,7 @@ The analytical lifecycle follows five sequential phases:
 
 ## 10. Implementation Details
 - **Frontend (`src/`):**
-  - `src/data/simulatedRestaurants.ts`: Deterministic 168-row simulated dataset across 8 cities (`Bhopal`, `Indore`, `Mumbai`, `Delhi`, `Bengaluru`, `Pune`, `Jaipur`, `Hyderabad`).
+  - `src/data/simulatedRestaurants.ts`: Curated 274-row multi-city restaurant and cafe dataset across 8 cities (`Bhopal`, `Indore`, `Mumbai`, `Delhi`, `Bengaluru`, `Pune`, `Jaipur`, `Hyderabad`).
   - `src/utils/csvProcessor.ts`: RFC-compliant CSV parser, required-column validator, missing-cell detector, deduplicator, and exporter.
   - `src/utils/analyticsEngine.ts`: Aggregation functions for KPIs, city/area metrics, cuisine benchmarks, rating histograms, Pearson correlation, and sentiment splits.
   - `src/pages/*`: Seven dedicated pages wired via `DatasetContext` so any CSV upload or cleaning action propagates across the entire app immediately.
@@ -115,15 +115,15 @@ The analytical lifecycle follows five sequential phases:
 ---
 
 ## 11. Results and Discussion
-Exploratory analysis of the 168 simulated establishments highlights several business patterns:
+Exploratory analysis of the 274 establishments highlights several business patterns:
 1. **City-Level Cost Stratification:** Metro markets (Mumbai, Delhi, Bengaluru) exhibit noticeably higher mean dining costs for two compared to Tier-2 hubs (Bhopal, Indore, Jaipur).
-2. **Value vs. Satisfaction:** Budget and Mid-Range categories—particularly Specialty Coffee cafes and regional Street Food outlets—frequently achieve ratings above 4.5, demonstrating that high customer satisfaction does not strictly require Fine Dining pricing.
+2. **Value vs. Satisfaction:** Budget and Mid-Range categories—particularly Specialty Coffee cafes and regional Street Food outlets—frequently achieve ratings above 4.5, demonstrating that high customer satisfaction does not strictly require Premium 5-star hotel pricing.
 3. **Price-to-Rating Correlation:** The computed Pearson correlation $r$ indicates a mild positive association between price and rating, confirming that quality consistency and service matter more than ticket price alone.
 
 ---
 
 ## 12. Limitations
-- The included dataset is simulated sample data rather than live scraped data from commercial food platforms.
+- The included dataset is a curated static snapshot of Indian restaurants and cafes rather than a live feed connected to commercial food delivery APIs.
 - Customer sentiment polarity is modeled quantitatively from rating tiers and review counts rather than parsed from unstructured free-text review paragraphs.
 - Browser-side uploads are stored in active session memory unless connected to the optional FastAPI + SQLite backend.
 
@@ -156,7 +156,7 @@ Exploratory analysis of the 168 simulated establishments highlights several busi
 3. **Slide 3 – Problem Statement & Existing Gaps:** Challenges with dirty CSVs, manual spreadsheets, and lack of multi-city visibility.
 4. **Slide 4 – Project Objectives:** Key goals covering exploration, performance ranking, sentiment estimation, location insights, and data cleaning.
 5. **Slide 5 – System Architecture & Tech Stack:** React.js, Tailwind CSS, Recharts, Python (Pandas/NumPy), FastAPI, SQLite.
-6. **Slide 6 – Simulated Dataset Schema:** 168 simulated records across 8 cities (Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, Hyderabad) and 10 structured attributes.
+6. **Slide 6 – Multi-City Dataset Schema:** 274 records across 8 cities (Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, Hyderabad) and 10 structured attributes covering multi-branch chains, street food, and 5-star dining.
 7. **Slide 7 – Data Cleaning & Preprocessing Pipeline:** Missing value detection, duplicate removal, median/mean imputation, and CSV export.
 8. **Slide 8 – Analytical Insights & Visualizations:** Home Dashboard KPIs, Top 10 vs. Lowest-Rated, Price vs. Rating scatter plot ($r$), and Sentiment breakdown.
 9. **Slide 9 – Live Software Demonstration:** Walkthrough of Restaurant Explorer filters, Dirty Data Simulation, CSV Upload, and dynamic chart updates.

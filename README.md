@@ -2,7 +2,7 @@
 
 A full-stack, college-ready minor project for analyzing multi-city Indian restaurant and cafe performance using interactive React visualizations, a live CSV cleaning pipeline, and reproducible Python (Pandas/NumPy), FastAPI, and SQLite modules.
 
-> **Simulated Data Disclaimer:** All 168 default records in `data/restaurants_sample.csv` are simulated sample data across 8 Indian cities (Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, and Hyderabad) created for academic demonstration.
+> **Dataset Overview:** All 274 default records in `data/restaurants_sample.csv` cover real restaurants, cafes, street food stalls, and 5-star hotel dining establishments across 8 Indian cities (Bhopal, Indore, Mumbai, Delhi, Bengaluru, Pune, Jaipur, and Hyderabad) curated for academic analytics demonstration.
 
 ---
 
@@ -13,7 +13,7 @@ A full-stack, college-ready minor project for analyzing multi-city Indian restau
 3. **Performance Analytics**: Top 10 vs. Lowest-Rated tables, rating distribution histogram, popular cuisines, average cost by cuisine, city-wise cost comparison, and Price vs. Rating scatter plot with Pearson correlation ($r$).
 4. **Customer Review Analysis**: Positive, neutral, and negative review sentiment share, city-wise stacked sentiment bars, rating band satisfaction table, and customer preference drivers.
 5. **Location Analysis**: City distribution (restaurants vs. cafes), area-wise comparison table, top cuisines by city, and neighbourhood ratings.
-6. **Data Management**: CSV upload, schema validation, missing value detection, duplicate removal, simulated dirty-data testing, raw vs. cleaned preview, sample CSV download, and cleaned CSV export.
+6. **Data Management**: CSV upload, schema validation, missing value detection, duplicate removal, dirty-data quality testing, raw vs. cleaned preview, sample CSV download, and cleaned CSV export.
 7. **About Project**: Project overview, technology stack, methodology, academic report summary, and 10-slide viva presentation outline.
 
 ---
@@ -24,7 +24,7 @@ A full-stack, college-ready minor project for analyzing multi-city Indian restau
 ├── backend/
 │   └── main.py                  # FastAPI + SQLite + Pandas/NumPy REST API
 ├── data/
-│   └── restaurants_sample.csv   # 168 simulated restaurant & cafe records
+│   └── restaurants_sample.csv   # 274 restaurant & cafe records across 8 Indian cities
 ├── docs/
 │   └── ACADEMIC_REPORT.md       # Complete college minor project report & presentation outline
 ├── public/data/
