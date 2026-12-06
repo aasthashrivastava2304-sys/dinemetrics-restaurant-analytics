@@ -1,0 +1,6 @@
+{
+  "name": "DineMetrics – Restaurant Performance Analytics",
+  "description": "Web-based restaurant and cafe performance analytics platform examining simulated multi-city Indian dining data across ratings, reviews, cuisines, pricing, and locations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
